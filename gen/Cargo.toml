@@ -1,0 +1,12 @@
+[package]
+name = "gen"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Turns a folder of markdown docs into a static site"
+
+[dependencies]
+pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }
+
+[profile.release]
+opt-level = 3

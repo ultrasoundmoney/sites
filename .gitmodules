@@ -1,0 +1,8 @@
+[submodule "content/relay"]
+	path = content/relay
+	url = https://github.com/ultrasoundmoney/relay-docs.git
+	branch = main
+[submodule "content/builder"]
+	path = content/builder
+	url = https://github.com/ultrasoundmoney/builder-docs.git
+	branch = main

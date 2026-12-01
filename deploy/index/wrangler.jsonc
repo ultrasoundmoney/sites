@@ -1,0 +1,11 @@
+// index.ultrasound.money: the cover page.
+{
+  "name": "sites-index",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "../../dist/index",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [{ "pattern": "index.ultrasound.money", "custom_domain": true }]
+}

@@ -1,0 +1,65 @@
+name: build and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Sent by relay-docs and builder-docs on every push to their main.
+  repository_dispatch:
+    types: [docs-updated]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      # Docs always go out from the latest main of each docs repo, not the
+      # pinned submodule commit (that pin is only for local dev).
+      - name: Pull latest docs
+        run: git submodule update --init --remote
+
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: gen
+
+      - name: Test generator
+        run: cargo test --manifest-path gen/Cargo.toml
+
+      - name: Build sites
+        run: ./build.sh
+
+      - name: What ships
+        run: git submodule status
+
+      - name: Deploy index
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --config deploy/index/wrangler.jsonc
+
+      - name: Deploy builder
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --config deploy/builder/wrangler.jsonc
+
+      - name: Deploy relay docs origin
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --config deploy/relay-docs/wrangler.jsonc

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#131827">
+<title>{{title}}</title>
+<link rel="stylesheet" href="{{base}}/site.css">
+</head>
+<body class="b">
+<header><a href="{{home}}">ultra sound</a> <span class="sep" aria-hidden="true">/</span> {{site}} <span class="sep" aria-hidden="true">/</span> <a href="{{base}}/">docs</a></header>
+<details class="mnav">
+<summary><span>{{mnav}}</span><span class="ind">index</span></summary>
+<nav class="tree" aria-label="{{site}} docs">{{tree}}</nav>
+</details>
+<div class="wrap">
+<nav class="tree side" aria-label="{{site}} docs">{{tree}}</nav>
+<main>
+{{content}}
+</main>
+{{toc}}
+</div>
+</body>
+</html>

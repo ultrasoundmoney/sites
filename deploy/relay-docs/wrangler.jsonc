@@ -1,0 +1,17 @@
+// Relay docs origin. relay.ultrasound.money is DNS-only and geo-routed for
+// mev-boost, so it can't be proxied through Cloudflare. Instead each regional
+// relay ingress sends /docs and /docs/* here, with the Host header set to this
+// hostname. Everything else keeps going to the relay.
+//
+// Hostname is a placeholder until the ingress-vs-fallback decision is made.
+// The fallback serves this same Worker at relay-docs.ultrasound.money directly.
+{
+  "name": "sites-relay-docs",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "../../dist/relay",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [{ "pattern": "relay-docs-origin.ultrasound.money", "custom_domain": true }]
+}

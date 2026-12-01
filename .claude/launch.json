@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "relay-docs",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8787", "--bind", "127.0.0.1", "--directory", "dist/relay"],
+      "port": 8787
+    },
+    {
+      "name": "index",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8788", "--bind", "127.0.0.1", "--directory", "dist/index"],
+      "port": 8788
+    }
+  ]
+}
