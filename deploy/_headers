@@ -2,5 +2,3 @@
 # default, so edits show within a minute. Fonts rarely change.
 /fonts/*
   Cache-Control: public, max-age=2592000
-/docs/fonts/*
-  Cache-Control: public, max-age=2592000

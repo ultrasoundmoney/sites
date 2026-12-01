@@ -48,15 +48,15 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: deploy --config deploy/index/wrangler.jsonc
 
-      - name: Deploy builder
+      - name: Deploy builder docs
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: deploy --config deploy/builder/wrangler.jsonc
+          command: deploy --config deploy/builder-docs/wrangler.jsonc
 
-      - name: Deploy relay docs origin
+      - name: Deploy relay docs
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: cloudflare/wrangler-action@v3
         with:

@@ -1,0 +1,11 @@
+// builder-docs.ultrasound.money: builder docs at the root.
+{
+  "name": "sites-builder-docs",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "../../dist/builder",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [{ "pattern": "builder-docs.ultrasound.money", "custom_domain": true }]
+}

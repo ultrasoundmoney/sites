@@ -1,7 +1,7 @@
 //! `gen` turns a folder of markdown docs into a static site.
 //!
 //! ```text
-//! gen docs  --content content/relay --out dist/relay --base /docs --site relay --origin https://relay.ultrasound.money
+//! gen docs  --content content/relay --out dist/relay --site relay --origin https://relay-docs.ultrasound.money
 //! gen cover --out dist/index --origin https://index.ultrasound.money
 //! ```
 //!
@@ -36,7 +36,7 @@ fn main() -> ExitCode {
 }
 
 const USAGE: &str = "usage:
-  gen docs  --content DIR --out DIR --base /docs --site NAME --origin URL [--theme DIR] [--cover FILE] [--home URL]
+  gen docs  --content DIR --out DIR [--base /docs] --site NAME --origin URL [--theme DIR] [--cover FILE] [--home URL]
   gen cover --out DIR --origin URL [--theme DIR] [--cover FILE]";
 
 /// Command-line options shared by both subcommands.
