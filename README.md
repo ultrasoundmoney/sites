@@ -64,6 +64,27 @@ repo sends on push using `deploy/docs-repo-dispatch.yml`.
 Secrets in this repo: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
 Secret in each docs repo: `SITES_DISPATCH_TOKEN`.
 
+### Where things live
+
+Account details, token names and where their copies are kept are in the
+internal handoff brief, not here.
+
+- **Cloudflare:** the Workers live in the same Cloudflare account as the
+  `ultrasound.money` zone. `CLOUDFLARE_API_TOKEN` is an account API token made
+  from the "Edit Cloudflare Workers" template.
+- **Dispatch token:** `SITES_DISPATCH_TOKEN` is a fine-grained GitHub token
+  with Contents read/write on this repo only. It expires 2027-12-09 (the org's
+  maximum); after that, docs pushes stop deploying. Rotate it and reset the
+  secret in both docs repos.
+- **Wrangler:** pinned with `wranglerVersion` in `deploy.yml`. The version
+  `wrangler-action@v3` installs by default is too old to apply `_headers`.
+- **Zone redirect rules** (Rules → Redirect Rules on `ultrasound.money`):
+  `docs.ultrasound.money` → `index.ultrasound.money` and
+  `builder.ultrasound.money` → `builder-docs.ultrasound.money`, both 302 so
+  either host can take a real site later. The old 308 rules that sent
+  `relay-docs.` and `builder-docs.` to GitHub are deleted, but browsers that
+  followed them may keep a cached redirect until their cache is cleared.
+
 ### Old relay docs links
 
 `relay.ultrasound.money` is DNS-only and geo-routed for mev-boost, so the docs
@@ -75,6 +96,8 @@ regional relay ingress can get one fixed redirect to
 
 - If the org is renamed, update the repo path in `deploy/docs-repo-dispatch.yml`.
 - Optional `/docs` redirect on the relay ingresses (see above).
-- Cloudflare secrets and the docs-repo dispatch workflows.
-- Performance work (prerender, preloads, hashed assets): see the handoff brief's
-  Later section.
+  `relay.ultrasound.money/docs` returns 404 today.
+- Wrangler bumps are manual. To automate, move Wrangler into a small
+  `package.json` that Dependabot watches.
+- Performance work (prerender, hashed assets, critical CSS): see the handoff
+  brief's Later section. Font preloads for Inter 300 and Roboto Mono 300 are done.
