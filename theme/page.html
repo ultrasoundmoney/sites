@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#131827">
+<meta name="theme-color" content="#111625">
 <title>{{title}}</title>
-<link rel="preload" href="{{base}}/fonts/inter-300.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{{base}}/fonts/roboto-mono-300.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{base}}/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{base}}/fonts/roboto-mono-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{base}}/site.css">
 </head>
 <body class="b">
-<header><a href="{{home}}">ultra sound</a> <span class="sep" aria-hidden="true">/</span> {{site}} <span class="sep" aria-hidden="true">/</span> <a href="{{base}}/">docs</a></header>
+<header><a class="brand" href="{{home}}">ultra sound</a> <span class="sep" aria-hidden="true">/</span> {{site}} <span class="sep" aria-hidden="true">/</span> <a href="{{base}}/">docs</a></header>
+{{hero}}
 <details class="mnav">
 <summary><span>{{mnav}}</span><span class="ind">index</span></summary>
 <nav class="tree" aria-label="{{site}} docs">{{tree}}</nav>

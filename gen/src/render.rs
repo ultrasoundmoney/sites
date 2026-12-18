@@ -14,6 +14,7 @@ pub struct Heading {
 }
 
 pub struct Rendered {
+    pub hero: String,
     pub html: String,
     pub headings: Vec<Heading>,
 }
@@ -86,8 +87,13 @@ pub fn markdown(md: &str, linker: &mut Linker) -> Rendered {
         }
     }
 
+    render_events(events, md.len())
+}
+
+fn render_events(events: Vec<Event<'_>>, source_len: usize) -> Rendered {
     // Pass 2: heading ids, and tables wrapped in a scroll box with numeric cells marked.
     let mut out: Vec<Event> = Vec::with_capacity(events.len());
+    let mut hero = String::new();
     let mut headings = Vec::new();
     let mut slugs: HashMap<String, usize> = HashMap::new();
     let mut aligns: Vec<Alignment> = Vec::new();
@@ -105,9 +111,14 @@ pub fn markdown(md: &str, linker: &mut Linker) -> Rendered {
                 let text = plain_text(&inner);
                 let id = unique_slug(&text, &mut slugs);
                 let n = level as u8;
+                let is_title = n == 1 && hero.is_empty() && out.is_empty();
                 out.push(Event::Html(format!("<h{n} id=\"{}\">", esc(&id)).into()));
                 out.extend(inner);
                 out.push(Event::Html(format!("</h{n}>\n").into()));
+                // Lift only a leading title, preserving its inline markup and anchor.
+                if is_title {
+                    html::push_html(&mut hero, out.drain(..));
+                }
                 headings.push(Heading { level: n, text, id });
             }
             Event::End(TagEnd::TableCell) => {
@@ -154,15 +165,16 @@ pub fn markdown(md: &str, linker: &mut Linker) -> Rendered {
         }
     }
 
-    let mut html_out = String::with_capacity(md.len() * 2);
+    let mut html_out = String::with_capacity(source_len * 2);
     html::push_html(&mut html_out, out.into_iter());
-    Rendered { html: html_out, headings }
+    Rendered { hero, html: html_out, headings }
 }
 
 /// The page for a folder with no README: its title and its children.
 pub fn listing(site: &Site, id: usize) -> Rendered {
     let node = &site.nodes[id];
-    let mut s = format!("<h1 id=\"top\">{}</h1>\n<ul>\n", esc(&node.title));
+    let hero = format!("<h1 id=\"top\">{}</h1>", esc(&node.title));
+    let mut s = String::from("<ul>\n");
     if let Kind::Folder { children, .. } = &node.kind {
         for &c in children {
             let child = &site.nodes[c];
@@ -170,7 +182,7 @@ pub fn listing(site: &Site, id: usize) -> Rendered {
         }
     }
     s.push_str("</ul>\n");
-    Rendered { html: s, headings: Vec::new() }
+    Rendered { hero, html: s, headings: Vec::new() }
 }
 
 fn plain_text(events: &[Event]) -> String {
@@ -271,6 +283,20 @@ fn find_url(s: &str) -> Option<usize> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn only_a_leading_title_moves_to_the_banner() {
+        let md = "# `getHeader` timing\n\nBody\n\n# getHeader timing";
+        let page = render_events(Parser::new(md).collect(), md.len());
+        assert_eq!(page.hero, "<h1 id=\"getheader-timing\"><code>getHeader</code> timing</h1>\n");
+        assert_eq!(page.html, "<p>Body</p>\n<h1 id=\"getheader-timing-1\">getHeader timing</h1>\n");
+        assert_eq!(page.headings[0].id, "getheader-timing");
+
+        let md = "Intro\n\n# Details";
+        let page = render_events(Parser::new(md).collect(), md.len());
+        assert!(page.hero.is_empty());
+        assert!(page.html.contains("<h1 id=\"details\">Details</h1>"));
+    }
 
     #[test]
     fn github_slugs() {

@@ -55,6 +55,7 @@ pub fn page(template: &str, o: &Opts, site: &Site, id: usize, body: &Rendered) -
             ("mnav", &mnav),
             ("tree", &tree),
             ("toc", &toc(&body.headings)),
+            ("hero", &body.hero),
             ("content", &body.html),
         ],
     )
@@ -156,14 +157,14 @@ pub fn cover(template: &str, o: &Opts, not_found: bool) -> String {
     let (title, header, heading, lead) = if not_found {
         (
             "nothing here · Ultra Sound",
-            format!("<a href=\"{}\">ultra sound</a>", esc(&o.home)),
+            format!("<a class=\"brand\" href=\"{}\">ultra sound</a>", esc(&o.home)),
             "nothing here",
             String::new(),
         )
     } else {
         (
             "Ultra Sound",
-            "ultra sound".to_string(),
+            "<span class=\"brand\">ultra sound</span>".to_string(),
             "ultra sound",
             "<p class=\"lead\">the ultra sound relay, the ultra sound builder, and the money.</p>".to_string(),
         )

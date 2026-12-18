@@ -485,9 +485,11 @@ fn build_cover(o: &Opts) -> Result<(), String> {
     Ok(())
 }
 
-/// Copies `site.css` and `fonts/` next to the pages, under plain filenames.
+/// Copies the stylesheet, artwork and fonts next to the pages, under plain filenames.
 fn copy_theme(o: &Opts, out_dir: &Path) -> Result<(), String> {
-    fs::copy(o.theme.join("site.css"), out_dir.join("site.css")).map_err(|e| format!("site.css: {e}"))?;
+    for asset in ["site.css", "wave.svg"] {
+        fs::copy(o.theme.join(asset), out_dir.join(asset)).map_err(|e| format!("{asset}: {e}"))?;
+    }
     let fonts = out_dir.join("fonts");
     fs::create_dir_all(&fonts).map_err(|e| e.to_string())?;
     for entry in fs::read_dir(o.theme.join("fonts")).map_err(|e| format!("theme/fonts: {e}"))? {

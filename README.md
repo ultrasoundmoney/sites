@@ -35,7 +35,7 @@ git submodule update --init --remote
 content/relay/     submodule → relay-docs, branch main
 content/builder/   submodule → builder-docs, branch main
 index/cover.html   cover page (also the 404 for every site)
-theme/             page.html, site.css, fonts/
+theme/             page.html, site.css, wave.svg, fonts/
 gen/               the generator (Rust)
 deploy/            one wrangler config per Worker, _headers
 scripts/           fetch-fonts.sh
@@ -100,4 +100,4 @@ regional relay ingress can get one fixed redirect to
 - Wrangler bumps are manual. To automate, move Wrangler into a small
   `package.json` that Dependabot watches.
 - Performance work (prerender, hashed assets, critical CSS): see the handoff
-  brief's Later section. Font preloads for Inter 300 and Roboto Mono 300 are done.
+  brief's Later section. Font preloads for Inter 400 and Roboto Mono 400 are done.
