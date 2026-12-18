@@ -35,11 +35,20 @@ git submodule update --init --remote
 content/relay/     submodule → relay-docs, branch main
 content/builder/   submodule → builder-docs, branch main
 index/cover.html   cover page (also the 404 for every site)
-theme/             page.html, site.css, wave.svg, fonts/
+theme/             page.html, site.css, wave.svg, wave.js, fonts/
 gen/               the generator (Rust)
 deploy/            one wrangler config per Worker, _headers
 scripts/           fetch-fonts.sh
 ```
+
+## Header wave
+
+Each tab picks Strands or Weave once. Session storage keeps the choice and
+start time through navigation and reloads. When crossing from the index to a
+docs origin, a temporary URL fragment carries the same state and is removed
+on arrival. No shared cookie is needed. The canvas settles after 18 seconds,
+then responds only to pointer movement or resizing. Reduced motion disables
+both animation and pointer displacement. Without JavaScript the SVG remains.
 
 ## How `gen` reads the docs
 
