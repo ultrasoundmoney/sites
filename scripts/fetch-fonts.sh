@@ -20,7 +20,7 @@ fetch() {
   echo "$dest $(wc -c <"$dest" | tr -d ' ') bytes"
 }
 
-for w in 200 300 400; do
+for w in 200 300 400 700; do
   fetch "$cdn/@fontsource/inter@$inter/files/inter-latin-$w-normal.woff2" "$out/inter-$w.woff2"
 done
 for w in 300 400; do

@@ -1,5 +1,6 @@
 /* Echo · shared by the index, Builder and Relay */
 @font-face{font-family:Inter;font-display:swap;src:url(fonts/inter-400.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:700;font-display:swap;src:url(fonts/inter-700.woff2) format("woff2")}
 @font-face{font-family:"Roboto Mono";font-display:swap;src:url(fonts/roboto-mono-400.woff2) format("woff2")}
 
 :root{
@@ -101,7 +102,7 @@ h1{font-size:clamp(34px,4vw,54px);letter-spacing:-.055em;line-height:1.13;margin
 .b blockquote{margin:0 0 16px;padding:0 0 0 16px;border-left:1px solid var(--line);color:var(--muted)}
 .b hr{border:0;border-top:1px solid var(--line);margin:40px 0}
 .b img{max-width:100%;height:auto}
-.b strong{font-weight:400;color:var(--white)}
+.b strong{font-weight:700}
 
 /* tables: the code-block card, mono for figures */
 .b .tbl{margin:8px 0 20px;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow-x:auto;overflow-wrap:normal}
