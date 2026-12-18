@@ -31,6 +31,13 @@ fn fill(template: &str, vars: &[(&str, &str)]) -> String {
     s
 }
 
+fn docs_brand(o: &Opts) -> String {
+    format!(
+        r#"<a class="brand" href="{}/"><span>ultra sound <span data-product="{}">{}</span></span></a>"#,
+        esc(&o.base), esc(&o.site), esc(&o.site)
+    )
+}
+
 pub fn page(template: &str, o: &Opts, site: &Site, id: usize, body: &Rendered) -> String {
     let node = &site.nodes[id];
     let path = site.path_to(id);
@@ -51,6 +58,7 @@ pub fn page(template: &str, o: &Opts, site: &Site, id: usize, body: &Rendered) -
             ("title", &esc(&title)),
             ("base", &esc(&o.base)),
             ("home", &esc(&o.home)),
+            ("brand", &docs_brand(o)),
             ("site", &esc(&o.site)),
             ("mnav", &mnav),
             ("tree", &tree),
@@ -157,7 +165,11 @@ pub fn cover(template: &str, o: &Opts, not_found: bool) -> String {
     let (title, header, heading, lead) = if not_found {
         (
             "nothing here · Ultra Sound",
-            format!("<a class=\"brand\" href=\"{}\">ultra sound</a>", esc(&o.home)),
+            if o.site.is_empty() {
+                format!("<a class=\"brand\" href=\"{}\">ultra sound</a>", esc(&o.home))
+            } else {
+                docs_brand(o)
+            },
             "nothing here",
             String::new(),
         )
