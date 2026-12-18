@@ -35,7 +35,7 @@ git submodule update --init --remote
 content/relay/     submodule → relay-docs, branch main
 content/builder/   submodule → builder-docs, branch main
 index/cover.html   cover page (also the 404 for every site)
-theme/             page.html, site.css, wave.svg, wave.js, fonts/
+theme/             page.html, site.css, wave.svg, wave.js, favicon.png, fonts/
 gen/               the generator (Rust)
 deploy/            one wrangler config per Worker, _headers
 scripts/           fetch-fonts.sh
