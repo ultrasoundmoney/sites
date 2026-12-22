@@ -1,6 +1,6 @@
-/* Echo · shared by the index, Builder and Relay */
-@font-face{font-family:Inter;font-display:swap;src:url(fonts/inter-400.woff2) format("woff2")}
-@font-face{font-family:Inter;font-weight:700;font-display:swap;src:url(fonts/inter-700.woff2) format("woff2")}
+/* Echo · shared by the index, Builder and Relay. Variable fonts: one file, every weight. */
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(fonts/inter-var.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:100 800;font-display:swap;src:url(fonts/jetbrains-mono-var.woff2) format("woff2")}
 @font-face{font-family:"Roboto Mono";font-display:swap;src:url(fonts/roboto-mono-400.woff2) format("woff2")}
 
 :root{
@@ -58,101 +58,152 @@ header a.brand:hover{opacity:.86}
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 44'%3E%3Cpath fill='none' stroke='black' stroke-width='3.7' stroke-linecap='round' d='M3 19v6 M11 12v20 M19 3v38 M27 9v26 M35 15v14 M43 20v4'/%3E%3C/svg%3E") center/contain no-repeat;
 }
 
-/* ---------- tree ---------- */
-.tree{--h:16px;font-family:"Roboto Mono",monospace;font-size:13px}
-.tree.big{--h:22px;font-size:15px}
-.tree ul{list-style:none;margin:0 0 0 6px;padding:0}
-.tree li{position:relative;padding-left:20px}
-.tree li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--line)}
-.tree li.last::before{bottom:auto;height:var(--h)}
-.tree li::after{content:"";position:absolute;left:0;top:var(--h);width:12px;height:1px;background:var(--line)}
-.tree li.p::before{background:var(--muted)}
-/* Hard stop, no fade: bright down to the tick, dim below it. */
-.tree li.pt::before{background:linear-gradient(var(--muted) 0 var(--h),var(--line) var(--h))}
-.tree li.pt.last::before{background:var(--muted)}
-.tree li.pt::after{background:var(--muted)}
-.tree a,.tree .root{display:block;line-height:calc(var(--h) * 2);color:var(--muted);text-decoration:none;white-space:nowrap}
-.tree a:hover{color:var(--white);text-decoration:underline;text-underline-offset:3px}
-.tree .anc{color:var(--white);font-weight:400}
-.tree a.cur{display:inline-block;color:var(--link);background:var(--tint);border-radius:4px;padding:0 8px;margin-left:-4px}
+/* ---------- branch lines (cover page) ---------- */
+.hm .tree{--h:16px;font-family:"Roboto Mono",monospace;font-size:13px}
+.hm .tree.big{--h:22px;font-size:15px}
+.hm .tree ul{list-style:none;margin:0 0 0 6px;padding:0}
+.hm .tree li{position:relative;padding-left:20px}
+.hm .tree li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--line)}
+.hm .tree li.last::before{bottom:auto;height:var(--h)}
+.hm .tree li::after{content:"";position:absolute;left:0;top:var(--h);width:12px;height:1px;background:var(--line)}
+.hm .tree a,.hm .tree .root{display:block;line-height:calc(var(--h) * 2);color:var(--muted);text-decoration:none;white-space:nowrap}
+.hm .tree a:hover{color:var(--white);text-decoration:underline;text-underline-offset:3px}
+.hm .tree .root{color:var(--white)}
 
-/* ---------- docs page ---------- */
-h1,h2,h3,h4,h5,h6{color:var(--white);font-weight:400;line-height:1.3;letter-spacing:-.035em;scroll-margin-top:24px}
-h1{font-size:clamp(34px,4vw,54px);letter-spacing:-.055em;line-height:1.13;margin:0}
-.b>h1{
-  padding:44px max(5%,(100% - 1280px)/2) 48px;
-  border-bottom:1px solid var(--line);
+/* ---------- docs page ----------
+   Reading comes first here, so the docs step away from the cover page's style:
+   smoothed text (light on dark renders heavy on macOS), headings with real
+   weight, and code in the text colour so blue only ever means a link. */
+.b{
+  --page:#111520;
+  --panel:#191f2d;
+  --tint:#202a3d;
+  --line:#293143;
+  --text:#cbd2de;
+  --muted:#94a0b4;
+  --white:#f1f3f6;
+  --link:#8cc4f5;
+  --mono:"JetBrains Mono",monospace;
+  background:var(--page);
+  font-size:16.5px;
+  line-height:1.68;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+.b a{text-decoration-thickness:1px}
+.b a:hover{text-decoration-thickness:2px}
+
+/* masthead: the wave and glow end before the text begins */
+.b .hero{position:relative;border-bottom:1px solid var(--line)}
+.b .hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  background:
+    radial-gradient(ellipse 34% 150% at 52% 20%,#fc55593a,transparent),
+    radial-gradient(ellipse 40% 160% at 72% 10%,#9858fe2c,transparent),
+    radial-gradient(ellipse 28% 130% at 92% 10%,#51c7a22c,transparent);
+}
+.b::before,.b .wave{height:170px}
+.b .hero header{max-width:1240px;padding:18px 0}
+.b .brand{color:#fff;font-size:19px;font-weight:500;letter-spacing:-.03em}
+.b .hero>h1{
+  width:90%;
+  max-width:1240px;
+  margin:auto;
+  padding:22px 0 34px;
+  color:#fff;
+  font-size:clamp(30px,3.4vw,42px);
+  font-weight:650;
+  line-height:1.15;
+  letter-spacing:-.025em;
   overflow-wrap:anywhere;
   text-wrap:balance;
-  text-shadow:0 1px 5px var(--page);
 }
-.b h2{font-size:26px;margin:38px 0 12px}
-.b h3{font-size:21px;margin:32px 0 8px}
-.b h4,.b h5,.b h6{font-size:16px;margin:24px 0 8px}
-.b p{margin:0 0 16px}
-.b main>p:first-child{font-size:18px;line-height:1.6}
-.b code{font-family:"Roboto Mono",monospace;font-size:14px;overflow-wrap:anywhere}
-.b :not(pre)>code{color:var(--link);background:var(--tint);padding:2px 5px;border-radius:4px}
-.b pre{margin:8px 0 20px;padding:20px 24px;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow-x:auto;font-size:13.5px;line-height:1.8}
-.b pre code{font-size:inherit;overflow-wrap:normal}
-.b main ul,.b main ol{margin:0 0 16px;padding-left:20px}
-.b main li{margin-bottom:6px}
-.b main li>ul,.b main li>ol{margin:6px 0 0}
+
+/* columns */
+.b .wrap{display:grid;grid-template-columns:220px minmax(0,720px) 200px;justify-content:space-between;gap:48px;width:90%;max-width:1240px;margin:auto;padding:44px 0 96px}
+.b main{min-width:0;overflow-wrap:break-word}
+.b .side,.b .toc{position:sticky;top:28px;align-self:start;max-height:calc(100vh - 56px);overflow-y:auto;margin-left:-10px}
+
+/* navigation */
+.b .tree{font-size:15px;line-height:1.35}
+.b .tree ul{list-style:none;margin:0;padding:0}
+.b .tree a,.b .tree .root{display:block;padding:6px 10px;color:var(--muted);text-decoration:none;border-radius:6px}
+.b .tree a:hover{color:var(--white);background:var(--panel)}
+.b .tree .root,.b .tree .anc{color:var(--white);font-weight:600}
+.b .tree li ul{margin:2px 0 10px 10px;padding-left:8px;border-left:1px solid var(--line)}
+.b .tree a.cur{color:var(--link);background:var(--tint);font-weight:600}
+.b .toc{font-size:14px}
+.b .toc li ul{border:0;margin:0;padding-left:10px}
+
+/* prose: text keeps a short line, tables and code may run wider */
+.b main>*{max-width:660px}
+.b main>.tbl,.b main>pre{max-width:none}
+.b main :is(p,ul,ol,blockquote){margin:0 0 1.15em}
+.b main>p:first-child{font-size:1.12em;line-height:1.5;color:var(--muted)}
+.b main :is(h2,h3,h4,h5,h6){font-weight:640;line-height:1.25;letter-spacing:-.018em;color:var(--white);scroll-margin-top:24px;text-wrap:balance}
+.b main h2{font-size:1.55em;margin:2.1em 0 .55em}
+.b main h3{font-size:1.24em;margin:1.9em 0 .45em}
+.b main :is(h4,h5,h6){font-size:1.04em;margin:1.6em 0 .35em}
+.b main>:first-child{margin-top:0}
+.b main :is(ul,ol){padding-left:1.35em}
+.b main li{margin-bottom:.6em;padding-left:.15em}
+.b main li>:is(ul,ol){margin:.6em 0 0}
+.b main li::marker{color:var(--muted)}
 .b main ul.contains-task-list{list-style:none;padding-left:4px}
-.b blockquote{margin:0 0 16px;padding:0 0 0 16px;border-left:1px solid var(--line);color:var(--muted)}
-.b hr{border:0;border-top:1px solid var(--line);margin:40px 0}
-.b img{max-width:100%;height:auto}
-.b strong{font-weight:700}
+.b main strong{font-weight:660;color:var(--white)}
+.b main blockquote{padding-left:1em;border-left:3px solid var(--line);color:var(--muted)}
+.b main hr{border:0;border-top:1px solid var(--line);margin:2.6em 0}
+.b main img{max-width:100%;height:auto}
 
-/* tables: the code-block card, mono for figures */
-.b .tbl{margin:8px 0 20px;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow-x:auto;overflow-wrap:normal}
-.b table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5}
-.b th,.b td{padding:10px 16px;text-align:left;vertical-align:top}
-.b th{font-weight:400;color:var(--white)}
-.b tr+tr td,.b thead+tbody tr td{border-top:1px solid var(--line)}
-.b td.num{font-family:"Roboto Mono",monospace;font-size:13.5px;white-space:nowrap}
+/* code */
+.b code{font-family:var(--mono);font-size:.86em;font-variant-ligatures:none}
+.b :not(pre)>code{padding:.12em .32em;color:var(--white);background:var(--panel);border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.b a>code{color:inherit}
+.b pre{margin:0 0 1.4em;padding:16px 20px;background:var(--panel);border-radius:8px;overflow-x:auto;line-height:1.6}
+.b pre code{font-size:14px}
 
-.b .wrap{display:flex;gap:5%;max-width:1280px;width:90%;margin:auto;padding:44px 0 80px}
-.b .side{flex:0 0 18%;min-width:0}
-.b main{flex:1 1 auto;min-width:0;max-width:680px;overflow-wrap:anywhere}
-.b .toc{flex:0 0 19%;position:sticky;top:24px;align-self:flex-start;max-height:calc(100vh - 48px);overflow-y:auto}
-.tree .root{color:var(--white)}
-/* Side columns wrap long names; the first line stays centred on its tick. */
-.b .side a,.b .side .root,.b .toc a{white-space:normal;overflow-wrap:anywhere;line-height:18px;padding:7px 0}
-.b .side a.cur{padding:7px 8px}
+/* tables: words never split, a table that can't fit scrolls */
+.b .tbl{margin:.4em 0 1.8em;overflow-x:auto}
+.b table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.5}
+.b :is(th,td){padding:10px 20px 10px 0;text-align:left;vertical-align:top;overflow-wrap:normal;border-bottom:1px solid var(--line)}
+.b th{font-weight:620;color:var(--white);border-bottom-width:2px}
+.b :is(th,td) code{padding:0;font-size:.9em;background:none}
+.b td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 
 /* phone: the tree folds into a bar under the header */
 .b .mnav{display:none;border-bottom:1px solid var(--line)}
-.b .mnav summary{list-style:none;overflow-wrap:anywhere;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:48px;padding:0 20px;cursor:pointer;font-family:"Roboto Mono",monospace;font-size:13px;color:#ffffff}
+.b .mnav summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:48px;padding:0 20px;cursor:pointer;font-size:15px;line-height:1.35;color:var(--white);list-style:none;overflow-wrap:anywhere}
 .b .mnav summary::-webkit-details-marker{display:none}
 .b .mnav .ind{white-space:nowrap;color:var(--muted)}
 .b .mnav .ind::after{content:" +"}
 .b .mnav[open] .ind::after{content:" \2212"}
-.b .mnav .tree{--h:20px;padding:4px 20px 20px}
-.b .mnav .tree a{line-height:24px;padding-block:8px;white-space:normal;overflow-wrap:anywhere}
+.b .mnav .tree{padding:0 10px 16px;font-size:16px}
+.b .mnav .tree a{padding-block:10px}
 
-@media (max-width:1100px){
+@media (max-width:1180px){
+  .b .wrap{grid-template-columns:210px minmax(0,720px);justify-content:start}
   .b .toc{display:none}
-  .b .side{flex-basis:24%}
 }
 @media (max-width:760px){
   body::before,.wave{height:150px;mask-image:linear-gradient(90deg,transparent 30%,#0007)}
   header{gap:10px;padding:16px 0}
   .brand{font-size:18px}
+  .b{font-size:17px}
+  .b::before,.b .wave{height:130px}
+  .b .hero header,.b .hero>h1{width:auto;margin-inline:20px}
   .b .side{display:none}
   .b .mnav{display:block}
-  .b .wrap{display:block;width:auto;margin:0 20px;padding:26px 0 64px}
-  .b>h1{padding-block:26px}
-  .b h2{font-size:22px}
-  .b pre,.b .tbl{margin-left:-20px;margin-right:-20px;border-radius:0}
-  .b pre{padding:16px 20px}
+  .b .wrap{display:block;width:auto;margin:0 20px;padding:28px 0 64px}
 }
 
 /* ---------- cover page (and 404) ---------- */
 .hm{padding-bottom:64px}
 .hm main{width:90%;max-width:680px;margin:140px auto 0;display:flex;flex-direction:column;gap:40px}
 .hm .intro{display:flex;flex-direction:column;gap:12px}
-.hm h1{width:fit-content;font-size:clamp(44px,6vw,64px)}
+.hm h1{width:fit-content;margin:0;color:var(--white);font-weight:400;line-height:1.13;letter-spacing:-.055em;font-size:clamp(44px,6vw,64px)}
 .hm .lead{margin:0;font-size:18px;line-height:1.6;color:var(--muted)}
 /* rows are 44px; hovering a row lights its branch */
 .hm .tree li:hover::before,.hm .tree li:hover::after{background:var(--text)}
