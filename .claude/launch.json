@@ -8,6 +8,12 @@
       "port": 8787
     },
     {
+      "name": "builder-docs",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8789", "--bind", "127.0.0.1", "--directory", "dist/builder"],
+      "port": 8789
+    },
+    {
       "name": "index",
       "runtimeExecutable": "python3",
       "runtimeArgs": ["-m", "http.server", "8788", "--bind", "127.0.0.1", "--directory", "dist/index"],

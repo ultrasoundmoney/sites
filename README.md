@@ -59,8 +59,8 @@ both animation and pointer displacement. Without JavaScript the SVG remains.
 - Relative links to `.md` files and folders become page URLs. Links to other
   files (e.g. `block_stream.proto`) copy the file. A broken relative link or
   `#anchor` fails the build.
-- The tree follows the folders. A folder's children are ordered as its README
-  links to them, then alphabetically.
+- The tree follows the folders and shows page titles. A folder's children are
+  ordered as its README links to them, then alphabetically.
 - CommonMark plus GFM tables, task lists, strikethrough, footnotes and bare-URL
   autolinks. Raw HTML passes through. No syntax highlighting.
 
@@ -109,4 +109,4 @@ regional relay ingress can get one fixed redirect to
 - Wrangler bumps are manual. To automate, move Wrangler into a small
   `package.json` that Dependabot watches.
 - Performance work (prerender, hashed assets, critical CSS): see the handoff
-  brief's Later section. Font preloads for Inter 400 and Roboto Mono 400 are done.
+  brief's Later section. Font preloads are done.

@@ -48,8 +48,8 @@ pub fn page(template: &str, o: &Opts, site: &Site, id: usize, body: &Rendered) -
     };
 
     // Phone summary: where you are, below the docs root.
-    let trail: Vec<String> = path[1..].iter().map(|&n| esc(&site.nodes[n].name)).collect();
-    let mnav = if trail.is_empty() { "docs".to_string() } else { trail.join(&format!(" {SEP} ")) };
+    let trail: Vec<String> = path[1..].iter().map(|&n| esc(&site.nodes[n].title)).collect();
+    let mnav = if trail.is_empty() { "Overview".to_string() } else { trail.join(&format!(" {SEP} ")) };
 
     let tree = tree(site, id, &path);
     fill(
@@ -69,16 +69,14 @@ pub fn page(template: &str, o: &Opts, site: &Site, id: usize, body: &Rendered) -
     )
 }
 
-/// The docs tree. Folders on the path to the current page are open; every
-/// other folder stays closed. Classes drive the CSS lines:
-/// `p` = above the turn (line bright the whole way), `pt` = where the path
-/// turns in (bright down to its tick), `last` = line stops at the tick.
+/// The docs tree, by page title. Folders on the path to the current page are
+/// open; every other folder stays closed.
 fn tree(site: &Site, current: usize, path: &[usize]) -> String {
     let on_path: HashSet<usize> = path.iter().copied().collect();
     let root = &site.nodes[0];
     let mut s = String::new();
     let cur = if current == 0 { " cur\" aria-current=\"page" } else { "" };
-    s.push_str(&format!("<a class=\"root anc{cur}\" href=\"{}\">docs/</a>", esc(&root.url)));
+    s.push_str(&format!("<a class=\"root{cur}\" href=\"{}\">Overview</a>", esc(&root.url)));
     ul(site, 0, current, &on_path, &mut s);
     s
 }
@@ -88,20 +86,9 @@ fn ul(site: &Site, folder: usize, current: usize, on_path: &HashSet<usize>, s: &
     if children.is_empty() {
         return;
     }
-    let turn = children.iter().position(|c| on_path.contains(c));
     s.push_str("<ul>");
-    for (i, &c) in children.iter().enumerate() {
+    for &c in children {
         let node = &site.nodes[c];
-        let mut li = Vec::new();
-        match turn {
-            Some(k) if i < k => li.push("p"),
-            Some(k) if i == k => li.push("pt"),
-            _ => {}
-        }
-        if i + 1 == children.len() {
-            li.push("last");
-        }
-        let label = if node.is_folder() { format!("{}/", node.name) } else { node.name.clone() };
         let a = if c == current {
             " class=\"cur\" aria-current=\"page\""
         } else if on_path.contains(&c) {
@@ -109,8 +96,7 @@ fn ul(site: &Site, folder: usize, current: usize, on_path: &HashSet<usize>, s: &
         } else {
             ""
         };
-        let class = if li.is_empty() { String::new() } else { format!(" class=\"{}\"", li.join(" ")) };
-        s.push_str(&format!("<li{class}><a href=\"{}\"{a}>{}</a>", esc(&node.url), esc(&label)));
+        s.push_str(&format!("<li><a href=\"{}\"{a}>{}</a>", esc(&node.url), esc(&node.title)));
         if node.is_folder() && on_path.contains(&c) {
             ul(site, c, current, on_path, s);
         }
@@ -135,21 +121,14 @@ fn toc(headings: &[Heading]) -> String {
     if groups.is_empty() {
         return String::new();
     }
-    let item = |h: &Heading, last: bool| {
-        format!(
-            "<li{}><a href=\"#{}\">{}</a>",
-            if last { " class=\"last\"" } else { "" },
-            esc(&h.id),
-            esc(&h.text)
-        )
-    };
-    let mut s = String::from("<nav class=\"tree toc\" aria-label=\"on this page\"><span class=\"root\">on this page</span><ul>");
-    for (i, (h, subs)) in groups.iter().enumerate() {
-        s.push_str(&item(h, i + 1 == groups.len()));
+    let item = |h: &Heading| format!("<li><a href=\"#{}\">{}</a>", esc(&h.id), esc(&h.text));
+    let mut s = String::from("<nav class=\"tree toc\" aria-label=\"On this page\"><span class=\"root\">On this page</span><ul>");
+    for (h, subs) in &groups {
+        s.push_str(&item(h));
         if !subs.is_empty() {
             s.push_str("<ul>");
-            for (j, sub) in subs.iter().enumerate() {
-                s.push_str(&item(sub, j + 1 == subs.len()));
+            for sub in subs {
+                s.push_str(&item(sub));
                 s.push_str("</li>");
             }
             s.push_str("</ul>");

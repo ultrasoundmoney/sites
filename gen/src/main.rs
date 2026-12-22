@@ -169,7 +169,12 @@ fn scan(content: &Path, base: &str) -> Result<Site, String> {
     debug_assert_eq!(root, 0);
     // Titles need every file read once; the full render happens later.
     for node in &mut site.nodes {
-        let fallback = if node.rel.as_os_str().is_empty() { "docs".to_string() } else { node.name.clone() };
+        // `epbs/` has no README to take a title from.
+        let fallback = match node.name.as_str() {
+            _ if node.rel.as_os_str().is_empty() => "docs".to_string(),
+            "epbs" => "ePBS".to_string(),
+            name => name.to_string(),
+        };
         node.title = match node.source() {
             Some(src) => {
                 let text = fs::read_to_string(content.join(src))
