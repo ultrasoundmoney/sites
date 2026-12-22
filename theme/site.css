@@ -93,17 +93,20 @@ header a.brand:hover{opacity:.86}
 .b a{text-decoration-thickness:1px}
 .b a:hover{text-decoration-thickness:2px}
 
-/* masthead: the wave and glow end before the text begins */
+/* masthead: the glow carries on below the line, dimmed, as if under glass */
 .b .hero{position:relative;border-bottom:1px solid var(--line)}
 .b .hero::before{
+  --spill:210px;
   content:"";
   position:absolute;
-  inset:0;
+  inset:0 0 calc(-1 * var(--spill));
   z-index:-2;
+  pointer-events:none;
   background:
-    radial-gradient(ellipse 34% 150% at 52% 20%,#fc55593a,transparent),
-    radial-gradient(ellipse 40% 160% at 72% 10%,#9858fe2c,transparent),
-    radial-gradient(ellipse 28% 130% at 92% 10%,#51c7a22c,transparent);
+    radial-gradient(ellipse 36% 340px at 50% 60px,#fc555948,transparent),
+    radial-gradient(ellipse 44% 380px at 70% 50px,#9858fe3a,transparent),
+    radial-gradient(ellipse 30% 340px at 92% 60px,#51c7a23c,transparent);
+  mask-image:linear-gradient(#000 calc(100% - var(--spill)),#0009 calc(100% - var(--spill)),transparent);
 }
 .b::before,.b .wave{height:170px}
 .b .hero header{max-width:1240px;padding:18px 0}
