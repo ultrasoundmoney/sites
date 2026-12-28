@@ -26,7 +26,9 @@ Bundles go to the major Ethereum block builders, including [our own](https://bui
 
 The default refund is 90% of what the backrun pays the builder. The other 10% stays with the builder and the proposer. The OFA takes no part of a bid.
 
-BuilderNet also runs its own refund program. When a transaction lands there without a backrun, any refund from that program goes to us, and we don't pass it on at the moment. This does not reduce your refund from a backrun.
+BuilderNet also runs its own refund program. When a transaction lands there without a backrun, any refund from that program goes to us. We intend to refund this value too, but don't pass it on automatically yet. It does not reduce your refund from a backrun.
+
+If you spot value from your exclusive flow that reached us and was not refunded to you, [tell us](#questions) and we'll happily refund it.
 
 Builders pay refunds directly on chain. We never hold your funds.
 
