@@ -24,7 +24,9 @@ Bundles go to the major Ethereum block builders, including [our own](https://bui
 
 ## Refunds
 
-The default refund is 90% of what the backrun pays the builder. The other 10% stays with the builder and the proposer. Ultra Sound takes no cut.
+The default refund is 90% of what the backrun pays the builder. The other 10% stays with the builder and the proposer. The OFA takes no part of a bid.
+
+BuilderNet also runs its own refund program. When a transaction lands there without a backrun, any refund from that program goes to us, and we don't pass it on at the moment. This does not reduce your refund from a backrun.
 
 Builders pay refunds directly on chain. We never hold your funds.
 
