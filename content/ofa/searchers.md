@@ -1,0 +1,114 @@
+# Searchers
+
+Listen for transactions over a WebSocket, then bid by sending a backrun. The interface follows the one other Ethereum order flow auctions use, so an existing client should need few changes.
+
+## Getting a key
+
+We approve searchers by hand. [Contact us](README.md#questions) to get started. Rate limits are set per key.
+
+## Listen for transactions
+
+Connect to `wss://ofa-rpc.ultrasound.money/?api_key=<key>` and subscribe:
+
+```jsonc
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "eth_subscribe",
+  "params": ["ofa_partialPendingTransactions"]
+}
+```
+
+The response carries the subscription id:
+
+```jsonc
+{ "jsonrpc": "2.0", "id": 1, "result": "0x1" }
+```
+
+Each transaction then arrives as an event:
+
+```jsonc
+{
+  "jsonrpc": "2.0",
+  "method": "eth_subscription",
+  "params": {
+    "subscription": "0x1",
+    "result": {
+      "hash": "0x…",       // use this to target the transaction in a bid
+      "chainId": "0x1",
+      "type": "0x2",
+      "from": "0x…",
+      "to": "0x…",
+      "nonce": "0x2a",
+      "value": "0x0",
+      "data": "0x…",
+      "accessList": [],
+      "gas": "0x7a120",
+      "maxFeePerGas": "0x…",
+      "maxPriorityFeePerGas": "0x…"
+    }
+  }
+}
+```
+
+The signature (`v`, `r`, `s`) is left out. Everything else is the transaction as it was sent to us.
+
+## Bid with eth_sendBundle
+
+Send bids to `https://ofa-rpc.ultrasound.money/?api_key=<key>`:
+
+```jsonc
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "eth_sendBundle",
+  "params": [
+    {
+      "txs": [
+        "0x…",  // String, hash of the transaction you are backrunning
+        "0x…"   // String, your signed raw backrun transaction (hex)
+      ],
+      "blockNumber": "0x194ca7b"  // (Optional) String, hex-encoded target block number; defaults to the next block
+    }
+  ]
+}
+```
+
+Response:
+
+```jsonc
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": { "bundleHash": "0x…" }
+}
+```
+
+A successful response means we accepted the bid, not that it won.
+
+### Paying your bid
+
+Pay the builder from inside your backrun by sending ETH to `block.coinbase`. That payment is your bid. If your bundle does not land, you pay nothing.
+
+We set the refund fields for the builder, based on the flow provider's settings. The refund comes out of what you pay the builder, so you don't pay it separately.
+
+### Rules
+
+We reject a bundle when:
+
+- The target hash is unknown to us, or its auction has closed.
+- The target is not the first entry in `txs`.
+- There is not exactly one backrun after it.
+- The backrun is a blob transaction.
+
+### How long a bid lasts
+
+A bid is valid for one block. If the transaction is still open after that block, send a new bid.
+
+An auction closes when the transaction's nonce is used on chain, or after 25 blocks. If the flow provider replaces a transaction, the new one arrives on the stream with its own hash. Bid on that one instead.
+
+Bids cannot be replaced or cancelled in the first version.
+
+## Who wins
+
+We send every valid bid to block builders, and each builder includes the bundle that pays it most. We do not simulate or rank bids ourselves, so a backrun that reverts is not caught by us.

@@ -1,0 +1,56 @@
+# Ultra Sound OFA
+
+An order flow auction for Ethereum mainnet. You send us transactions, searchers compete to backrun them, and most of what they bid is refunded to you.
+
+- **[Flow providers](flow-providers.md)**: send transactions and receive refunds.
+- **[Searchers](searchers.md)**: listen for transactions and bid to backrun them.
+
+## How it works
+
+1. A flow provider sends us a signed transaction with `eth_sendRawTransaction`.
+2. We stream it to connected searchers, without its signature.
+3. We also send the transaction on its own to block builders, so inclusion does not wait for a bid.
+4. A searcher who finds an opportunity sends us a bundle: the transaction's hash, followed by one signed backrun. The backrun pays the searcher's bid to the builder.
+5. We put the original transaction in front of the backrun, add the refund instruction and send the bundle to block builders.
+6. A builder that includes the bundle pays the refund in the same block.
+
+A backrun can only come after the transaction it targets. We reject bundles that put anything in front of it.
+
+## Who picks the winner
+
+The builders do. We pass on every valid bid, and each builder includes the bundle that pays it most. The refund percentage is the same for every bid on a transaction, so the bid that pays the builder most also refunds the most.
+
+Bundles go to the major Ethereum block builders, including [our own](https://builder-docs.ultrasound.money/). Any of them can win the block, so reaching several gives a transaction a better chance of landing quickly.
+
+## Refunds
+
+The default refund is 90% of what the backrun pays the builder. The other 10% stays with the builder and the proposer. Ultra Sound takes no cut.
+
+Builders pay refunds directly on chain. We never hold your funds.
+
+## Who sees a transaction
+
+| Who                | What they see                          | When                           |
+| ------------------ | -------------------------------------- | ------------------------------ |
+| Approved searchers | Every field except the signature       | As soon as we receive it       |
+| Block builders     | The full signed transaction            | As soon as we send it to them  |
+| Public mempool     | Nothing from us                        | Never                          |
+
+We approve each searcher individually and can revoke a key. A searcher cannot submit your transaction elsewhere, because they never receive its signature. They do learn what it is about to do before it lands.
+
+## Endpoints
+
+| Use                                 | URL                                                 |
+| ----------------------------------- | --------------------------------------------------- |
+| Send transactions, send bundles     | `https://ofa-rpc.ultrasound.money/?api_key=<key>`   |
+| Listen for transactions             | `wss://ofa-rpc.ultrasound.money/?api_key=<key>`     |
+
+All calls are JSON-RPC 2.0. Every call needs an API key in the `api_key` query parameter. A key belongs to either a flow provider or a searcher. Treat the full URL as a secret, because it contains the key.
+
+A rejected request returns a JSON-RPC `error` with a message that says why.
+
+## Questions?
+
+Telegram: [@smilingalex](https://t.me/smilingalex).
+
+Email: [contact@ultrasound.money](mailto:contact@ultrasound.money).
