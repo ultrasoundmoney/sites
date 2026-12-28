@@ -123,6 +123,7 @@ We reject a bundle when:
 - The target is not the first entry in `txs`.
 - There is not exactly one backrun after it.
 - The backrun is a blob transaction.
+- The backrun is not signed for chain ID 1 (560048 on Hoodi).
 - `blockNumber` has already passed, or is later than the auction's last block.
 - The bundle has any field other than `txs` and `blockNumber`. The error names the field. We don't ignore fields such as `revertingTxHashes`, because that would change what your bid means.
 
