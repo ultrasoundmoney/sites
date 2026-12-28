@@ -60,7 +60,7 @@ The signature (`v`, `r`, `s`) is left out. The other fields depend on the transa
 
 ## Bid with eth_sendBundle
 
-Send bids to `https://ofa-rpc.ultrasound.money/?api_key=<key>`:
+Send bids as an HTTP POST to `https://ofa-rpc.ultrasound.money/?api_key=<key>`. The WebSocket only accepts `eth_subscribe`.
 
 ```jsonc
 {
@@ -85,11 +85,29 @@ Response:
 {
   "jsonrpc": "2.0",
   "id": 1,
-  "result": { "bundleHash": "0x…" }
+  "result": {
+    "bundleHash": "0x…",
+    "simulation": {
+      "success": true,
+      "payment": "0x4a9b6384488000"  // what the backrun pays the builder, in wei (hex)
+    }
+  }
 }
 ```
 
-A successful response means we accepted the bid, not that it won.
+A response with a `bundleHash` means we accepted the bid, not that it won.
+
+### Simulation
+
+We simulate each bid on the latest block and return the result. A bid that fails looks like this:
+
+```jsonc
+"simulation": { "success": false, "error": "intrinsic gas too low" }
+```
+
+Treat it as a hint. We send a failing bid to builders anyway, and a successful one can still fail to land.
+
+The response can take up to 1 second. Builders get your bundle before we wait for the simulation, so this does not delay your bid. If our node has no answer within that second, `simulation` is `null`.
 
 ### Paying your bid
 
@@ -112,7 +130,7 @@ If our node has not seen a new block for 60 seconds, we answer bids with a "temp
 
 ### How long a bid lasts
 
-A bid is valid for one block. If the transaction is still open after that block, send a new bid.
+A bid is valid for one block: the one in `blockNumber`, or the next block if you leave it out. To stay in the auction, bid again on each new block until it closes.
 
 An auction closes when the transaction's nonce is used on chain, or after 25 blocks. If the flow provider replaces a transaction, the new one arrives on the stream with its own hash. Bid on that one instead.
 
@@ -120,4 +138,4 @@ Bids cannot be replaced or cancelled in the first version.
 
 ## Who wins
 
-We send every valid bid to block builders, and each builder includes the bundle that pays it most. We do not simulate or rank bids ourselves, so a backrun that reverts is not caught by us.
+We send every valid bid to block builders, and each builder includes the bundle that pays it most. We do not rank or filter bids by their simulation result.

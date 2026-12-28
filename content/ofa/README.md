@@ -26,6 +26,8 @@ Bundles go to the major Ethereum block builders, including [our own](https://bui
 
 The default refund is 90% of what the backrun pays the builder. The other 10% stays with the builder and the proposer. The OFA takes no part of a bid.
 
+[Our own builder](https://builder-docs.ultrasound.money/) subtracts the gas for the refund payment, about 29,000 gas at the block's base fee. You therefore receive slightly less than 90%, and the difference matters most on small bids. If the refund does not cover that gas, our builder leaves the bundle out. Other builders may handle this differently.
+
 Builders pay backrun refunds directly to your refund address on chain, so that money never passes through us.
 
 BuilderNet also runs its own refund program. When a transaction lands there without a backrun, any refund from that program goes to us. We intend to refund this value too, but don't pass it on automatically yet. It does not reduce your refund from a backrun.
@@ -48,6 +50,8 @@ We approve each searcher individually and can revoke a key. A searcher cannot su
 | ----------------------------------- | --------------------------------------------------- |
 | Send transactions, send bundles     | `https://ofa-rpc.ultrasound.money/?api_key=<key>`   |
 | Listen for transactions             | `wss://ofa-rpc.ultrasound.money/?api_key=<key>`     |
+
+To test on Hoodi, use the same paths on `ofa-rpc-hoodi.ultrasound.money`. Hoodi needs its own key, so [ask us](#questions) for one.
 
 All calls are JSON-RPC 2.0. Every call needs an API key in the `api_key` query parameter. A key belongs to either a flow provider or a searcher. Treat the full URL as a secret, because it contains the key.
 

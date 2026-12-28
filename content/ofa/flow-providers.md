@@ -52,7 +52,7 @@ A successful response means we accepted the transaction, not that it has landed.
 We reject:
 
 - Blob transactions (type 3).
-- Transactions that are not signed for chain ID 1, including old-style transactions without a chain ID.
+- Transactions that are not signed for chain ID 1 (560048 on Hoodi), including old-style transactions without a chain ID.
 
 ## How long we try
 
@@ -69,7 +69,8 @@ A builder may already hold the earlier transaction, so it can still land. Only o
 
 ## Refund details
 
-- The refund is a percentage of what the backrun pays the builder. A transaction that nobody backruns earns no refund.
+- The refund is a percentage of what the backrun pays the builder. Our own builder [subtracts the gas](README.md#refunds) for paying it.
+- A transaction that nobody backruns earns no refund.
 - The builder pays the refund in the same block, to your refund address.
 - A builder can discard a bundle whose refund is too small to cover the gas for paying it. The transaction can still land on its own if "send without a bid" is on.
 
