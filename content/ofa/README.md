@@ -47,7 +47,11 @@ We approve each searcher individually and can revoke a key. A searcher cannot su
 
 All calls are JSON-RPC 2.0. Every call needs an API key in the `api_key` query parameter. A key belongs to either a flow provider or a searcher. Treat the full URL as a secret, because it contains the key.
 
-A rejected request returns a JSON-RPC `error` with a message that says why.
+### Errors
+
+- A missing or unknown API key returns HTTP 401.
+- Every other rejection returns HTTP 200 with a JSON-RPC `error`, whose message says why.
+- Going over your rate limit returns error code `-32005`.
 
 ## Questions?
 

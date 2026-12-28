@@ -4,7 +4,7 @@ Listen for transactions over a WebSocket, then bid by sending a backrun. The int
 
 ## Getting a key
 
-We approve searchers by hand. [Contact us](README.md#questions) to get started. Rate limits are set per key.
+We approve searchers by hand. [Contact us](README.md#questions) to get started. Rate limits are set per key. The default is 50 bids per second.
 
 ## Listen for transactions
 
@@ -51,7 +51,12 @@ Each transaction then arrives as an event:
 }
 ```
 
-The signature (`v`, `r`, `s`) is left out. Everything else is the transaction as it was sent to us.
+The signature (`v`, `r`, `s`) is left out. The other fields depend on the transaction's `type`:
+
+| Type                            | Difference from the example                                                                        |
+| ------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `0x0` legacy, `0x1` access list | `gasPrice` instead of `maxFeePerGas` and `maxPriorityFeePerGas`                                    |
+| `0x4` EIP-7702                  | Adds `authorizationList`, with the signature removed from each authorization                       |
 
 ## Bid with eth_sendBundle
 
@@ -100,6 +105,10 @@ We reject a bundle when:
 - The target is not the first entry in `txs`.
 - There is not exactly one backrun after it.
 - The backrun is a blob transaction.
+- `blockNumber` has already passed, or is later than the auction's last block.
+- The bundle has any field other than `txs` and `blockNumber`. The error names the field. We don't ignore fields such as `revertingTxHashes`, because that would change what your bid means.
+
+If our node has not seen a new block for 60 seconds, we answer bids with a "temporarily unavailable" error.
 
 ### How long a bid lasts
 

@@ -49,7 +49,10 @@ curl "https://ofa-rpc.ultrasound.money/?api_key=$API_KEY" \
 
 A successful response means we accepted the transaction, not that it has landed. Check inclusion on chain, as you would with any other RPC.
 
-Blob transactions (type 3) are rejected.
+We reject:
+
+- Blob transactions (type 3).
+- Transactions that are not signed for chain ID 1, including old-style transactions without a chain ID.
 
 ## How long we try
 
