@@ -9,7 +9,7 @@ We issue keys by hand. [Contact us](README.md#questions) with the kind of flow y
 | Setting               | Default                | What it does                                                                    |
 | --------------------- | ---------------------- | ------------------------------------------------------------------------------- |
 | Refund address        | The transaction sender | Where builders pay the refund                                                   |
-| Refund percentage     | 90%                    | Share of the backrun's payment to the builder that is refunded                  |
+| Refund percentage     | 95%, or 90% if you also send to other auctions | Share of the backrun's payment to the builder that is refunded |
 | Send without a bid    | On                     | Whether we also send the transaction to builders on its own, without a backrun  |
 
 Settings apply to every transaction sent with the key. If the sender should not receive the refund, for example because it is an operator's wallet, set a refund address.

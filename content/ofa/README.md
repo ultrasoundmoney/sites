@@ -24,9 +24,13 @@ Bundles go to the major Ethereum block builders, including [our own](https://bui
 
 ## Refunds
 
-The default refund is 90% of what the backrun pays the builder. The other 10% stays with the builder and the proposer. The OFA takes no part of a bid.
+The default refund is 95% of what the backrun pays the builder, for transactions you send only to us. The rest stays with the builder and the proposer. The OFA takes no part of a bid.
 
-[Our own builder](https://builder-docs.ultrasound.money/) subtracts the gas for the refund payment, about 29,000 gas at the block's base fee. You therefore receive slightly less than 90%, and the difference matters most on small bids. If the refund does not cover that gas, our builder leaves the bundle out. Other builders may handle this differently.
+If you send the same transaction to other auctions too, we start at 90%. Only one version can land, and builders favor the one that leaves them more, so a slightly lower refund gives ours a better chance.
+
+These are starting values. We expect to adjust the defaults as we learn what lands.
+
+[Our own builder](https://builder-docs.ultrasound.money/) subtracts the gas for the refund payment, about 29,000 gas at the block's base fee. You therefore receive slightly less than the set percentage, and the difference matters most on small bids. If the refund does not cover that gas, our builder leaves the bundle out. Other builders may handle this differently.
 
 Builders pay backrun refunds directly to your refund address on chain, so that money never passes through us.
 
