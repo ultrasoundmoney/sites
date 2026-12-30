@@ -1,23 +1,25 @@
 # sites
 
-Plain static sites for Ultra Sound, generated from the markdown docs repos.
-The docs repos stay as they are and keep working on GitHub.
+Plain static sites for Ultra Sound, generated from markdown. The relay and
+builder docs come from their own repos, which stay as they are and keep
+working on GitHub. The OFA docs live here, in `content/ofa/`.
 
 | Host                            | Serves         | Worker               |
 | ------------------------------- | -------------- | -------------------- |
 | `index.ultrasound.money`        | cover page     | `sites-index`        |
 | `relay-docs.ultrasound.money`   | `relay-docs`   | `sites-relay-docs`   |
 | `builder-docs.ultrasound.money` | `builder-docs` | `sites-builder-docs` |
+| `ofa-docs.ultrasound.money`     | `content/ofa`  | `sites-ofa-docs`     |
 
-Docs live on their own hostnames, apart from the products. All three are
+Docs live on their own hostnames, apart from the products. All four are
 proxied Cloudflare hostnames on assets-only Workers, so nothing touches the
-relay or builder backends.
+relay, builder or OFA backends.
 
 ## Build
 
 ```sh
 git clone --recursive <this repo>
-./build.sh            # → dist/index, dist/builder, dist/relay
+./build.sh            # → dist/index, dist/builder, dist/relay, dist/ofa
 ```
 
 Needs a Rust toolchain. `build.sh` compiles `gen` and runs it once per site.
@@ -34,6 +36,7 @@ git submodule update --init --remote
 ```text
 content/relay/     submodule → relay-docs, branch main
 content/builder/   submodule → builder-docs, branch main
+content/ofa/       OFA docs, plain files in this repo
 index/cover.html   cover page (also the 404 for every site)
 theme/             page.html, site.css, wave.svg, wave.js, favicon.png, fonts/
 gen/               the generator (Rust)

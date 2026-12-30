@@ -36,7 +36,7 @@
   document.querySelector(".hm")?.addEventListener("click", event => {
     const link = event.target.closest("a");
     if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    if (link.origin === location.origin || !/^https:\/\/(relay|builder)-docs\.ultrasound\.money\/$/.test(link.href)) return;
+    if (link.origin === location.origin || !/^https:\/\/(relay|builder|ofa)-docs\.ultrasound\.money\/$/.test(link.href)) return;
     event.preventDefault();
     location.assign(link.href + "#wave=" + identity);
   });

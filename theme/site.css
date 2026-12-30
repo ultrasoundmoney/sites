@@ -1,4 +1,4 @@
-/* Echo · shared by the index, Builder and Relay. Variable fonts: one file, every weight. */
+/* Echo · shared by the index, Builder, Relay and OFA. Variable fonts: one file, every weight. */
 @font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(fonts/inter-var.woff2) format("woff2")}
 @font-face{font-family:"JetBrains Mono";font-weight:100 800;font-display:swap;src:url(fonts/jetbrains-mono-var.woff2) format("woff2")}
 @font-face{font-family:"Roboto Mono";font-display:swap;src:url(fonts/roboto-mono-400.woff2) format("woff2")}
@@ -49,6 +49,7 @@ header a,.sep{color:var(--muted);text-decoration:none}
 header a.brand:hover{opacity:.86}
 .brand [data-product="relay"]{color:#ffab94}
 .brand [data-product="builder"]{color:#9aeac7}
+.brand [data-product="OFA"]{color:#c9a9ff}
 .brand{display:flex;align-items:center;gap:8px;color:var(--white);font-size:21px;letter-spacing:-.05em}
 .brand::before{
   content:"";
@@ -210,18 +211,16 @@ header a.brand:hover{opacity:.86}
 .hm .lead{margin:0;font-size:18px;line-height:1.6;color:var(--muted)}
 /* rows are 44px; hovering a row lights its branch */
 .hm .tree li:hover::before,.hm .tree li:hover::after{background:var(--text)}
-.hm .tree a,.hm .tree .soon{display:flex;gap:24px;align-items:baseline;flex-wrap:wrap;line-height:1.4;min-height:44px;padding:11px 0;box-sizing:border-box;white-space:normal}
+.hm .tree a{display:flex;gap:24px;align-items:baseline;flex-wrap:wrap;line-height:1.4;min-height:44px;padding:11px 0;box-sizing:border-box;white-space:normal}
 .hm .tree .n{color:var(--white);min-width:200px}
 .hm .tree .d{font-family:Inter,system-ui,sans-serif;font-size:15px;color:var(--muted)}
 .hm .tree a:hover .d{color:var(--text)}
-.hm .tree .soon .n{color:var(--muted)}
-.hm .tree .soon .d{font-style:italic}
 .hm .ct{margin-top:24px;display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:24px;font-family:"Roboto Mono",monospace;font-size:13px;line-height:1.4}
 .hm .ct .k{color:var(--muted);padding:8px 0}
 .hm .ct a{overflow-wrap:anywhere;padding:8px 0;text-underline-offset:3px}
 @media (max-width:760px){
   .hm main{margin-top:80px}
   .hm .tree .n{min-width:0}
-  .hm .tree a,.hm .tree .soon{gap:2px 24px}
+  .hm .tree a{gap:2px 24px}
   .hm .ct .k,.hm .ct a{padding:12px 0}
 }
