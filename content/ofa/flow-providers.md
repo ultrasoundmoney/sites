@@ -12,7 +12,9 @@ We issue keys by hand. [Contact us](README.md#questions) with the kind of flow y
 | Refund percentage     | 95%, or 90% if you also send to other auctions | Share of the backrun's payment to the builder that is refunded |
 | Send without a bid    | On                     | Whether we also send the transaction to builders on its own, without a backrun  |
 
-Settings apply to every transaction sent with the key. If another flow provider already sent us the same transaction and it is still open, the first provider's settings apply. If the sender should not receive the refund, for example because it is an operator's wallet, set a refund address.
+Settings apply to every transaction sent with the key. If the sender should not receive the refund, for example because it is an operator's wallet, set a refund address.
+
+If another flow provider already sent us the same transaction and it is still open, the first provider's settings apply.
 
 With "send without a bid" off, a transaction only reaches builders as part of a searcher's bundle. If nobody bids, it does not land through us.
 
