@@ -63,7 +63,7 @@ All calls are JSON-RPC 2.0. Every call needs an API key in the `api_key` query p
 
 - A missing or unknown API key returns HTTP 401.
 - Every other rejection returns HTTP 200 with a JSON-RPC `error`, whose message says why.
-- Going over your rate limit returns error code `-32005`.
+- Going over a limit returns error code `-32005`. This covers a searcher's [rate limit](searchers.md#getting-a-key) and a flow provider's [limit on open transactions](flow-providers.md#eth_sendrawtransaction).
 
 ## Questions?
 

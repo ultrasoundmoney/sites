@@ -25,7 +25,9 @@ The response carries the subscription id:
 { "jsonrpc": "2.0", "id": 1, "result": "0x1" }
 ```
 
-Each transaction then arrives as an event:
+You then get every transaction that is open at that moment, followed by each new one as it arrives. If you reconnect, you don't miss anything you can still bid on.
+
+Each transaction is an event:
 
 ```jsonc
 {
